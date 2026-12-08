@@ -1,5 +1,9 @@
 import type { Availability } from '@/types';
 
+/** Estilo compartido de los botones de importar y exportar JSON. */
+export const FILE_BUTTON_CLASS =
+  'inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-brand hover:text-brand-ink';
+
 /** Tarjeta de estadística usada en el resumen. */
 export function StatCard({
   label,

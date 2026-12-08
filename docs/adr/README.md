@@ -11,7 +11,7 @@ partir del código y del historial de Git.
 | # | Decisión | Estado |
 | --- | --- | --- |
 | [0001](0001-app-solo-cliente.md) | Aplicación 100 % en el navegador, sin backend | Aceptada |
-| [0002](0002-recaptcha-sin-servidor.md) | reCAPTCHA invisible sin verificación en servidor | Aceptada (en revisión) |
+| [0002](0002-recaptcha-sin-servidor.md) | reCAPTCHA invisible sin verificación en servidor | Aceptada (revisada el 2026-12-07) |
 | [0003](0003-csp-en-meta.md) | CSP declarada con `<meta>` | Aceptada |
 | [0004](0004-localstorage-como-cache.md) | LocalStorage como caché e historial | Aceptada |
 | [0005](0005-exportacion-solo-json.md) | Exportar e importar solo en JSON | Aceptada |

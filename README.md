@@ -69,18 +69,23 @@ a cada consulta a la API para evitar el consumo automatizado de la cuota:
 ## Despliegue
 
 El workflow `.github/workflows/nextjs.yml` verifica el proyecto (tipos, lint,
-pruebas unitarias, `npm audit`, build y pruebas E2E) en cada pull request y en
-cada push a `main`. Solo si la
-verificación pasa, compila y publica el sitio en GitHub Pages. Define los
-valores en **Settings → Secrets and variables → Actions**:
+formato, pruebas unitarias, `npm audit`, build y pruebas E2E) en cada pull
+request y en cada push a `main`. Solo si la verificación pasa, compila y
+publica el sitio en GitHub Pages. Define los valores en **Settings → Secrets
+and variables → Actions**:
 
 - `NEXT_PUBLIC_YOUTUBE_API_KEY`
 - `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`
 
 Además, `.github/workflows/codeql.yml` ejecuta análisis de seguridad con CodeQL
-y `.github/dependabot.yml` propone actualizaciones mensuales de dependencias y
+y `.github/dependabot.yml` propone actualizaciones semanales de dependencias y
 de las GitHub Actions (fijadas por SHA). Cada despliegue genera un SBOM
 (CycloneDX) que queda como artefacto `sbom.cdx.json` del workflow.
+
+Los PR de Dependabot con actualizaciones de parche o menores se fusionan solos
+cuando la verificación pasa (job `automerge`), y el sitio se vuelve a publicar
+enseguida. Las actualizaciones mayores esperan revisión. Al fusionar un PR, su
+rama se borra.
 
 ### Configuración recomendada de la clave en Google Cloud
 
@@ -126,20 +131,29 @@ docs/
 ├─ adr/                 # Decisiones de arquitectura y su porqué
 └─ amenazas.md          # Modelo de amenazas
 e2e/                    # Pruebas E2E (Playwright) y servidor estático de ./out
+public/                 # Imagen para compartir enlaces (Open Graph)
 src/
-├─ app/                 # Layout, página principal, "Acerca de", "Privacidad", "Términos" y estilos
+├─ app/                 # Layout, página principal, 404, ícono, sitemap y estilos
+│  └─ (info)/           # "Acerca de", "Privacidad" y "Términos", con su layout común
 ├─ components/          # Componentes de interfaz
 ├─ store/               # Estado global (Zustand)
 ├─ types/               # Tipos del dominio
 └─ lib/
+   ├─ site.ts           # URL, nombre y metadatos comunes del sitio
    ├─ youtube/          # Parseo de entrada y cliente de la API
-   ├─ analysis/         # Normalización, artista, duplicados y orquestación
+   ├─ analysis/         # Normalización, artista, duplicados, validación y orquestación
    ├─ export/           # Exportación / importación (JSON)
    ├─ captcha/          # Verificación reCAPTCHA (anti-bots)
    ├─ storage/          # Caché e historial en LocalStorage
    ├─ testing/          # Datos de prueba compartidos por los tests
    └─ utils/            # Validación de URLs externas
 ```
+
+El sitemap se publica en `/youtube-playlist-analyzer/sitemap.xml`. Los
+buscadores lo encuentran porque el `robots.txt` de la raíz del dominio, que
+genera el repositorio
+[herramientaswebsencillas.github.io](https://github.com/herramientaswebsencillas/herramientaswebsencillas.github.io),
+lo enlaza. Si cambia la ruta del sitio, actualiza también ese enlace.
 
 La lógica de negocio (normalización, extracción de artista, detección de
 duplicados, clasificación de disponibilidad e import/export) vive en `src/lib` y
@@ -167,15 +181,18 @@ npm run test:e2e   # pruebas E2E (Playwright) sobre ./out; requiere build
 ```
 
 Las pruebas unitarias viven junto al código (`src/**/*.test.ts`) y cubren la
-lógica de `src/lib` (parseo de URLs, normalización, duplicados, importación,
-historial y el cliente de la API con `fetch` simulado) y el store.
+lógica de `src/lib` (parseo de URLs, normalización, duplicados, clasificación
+de disponibilidad, importación, historial, reCAPTCHA, validación de URLs
+externas y el cliente de la API con `fetch` simulado) y el store.
 
 Las pruebas E2E (`e2e/`) sirven la exportación estática con el mismo basePath
 que GitHub Pages (`e2e/serve.mjs`) con la CSP de producción activa. Recorren
 importar → ver resultados → exportar → historial, y el análisis de una
 playlist con las respuestas de la API y de reCAPTCHA simuladas
 (`page.route`), incluida la cancelación de un reto que no se completa, así
-que no gastan cuota. El build necesita alguna `NEXT_PUBLIC_YOUTUBE_API_KEY`
+que no gastan cuota. También comprueban el aviso de cuota agotada, el rechazo
+de archivos que no son JSON, que la app resiste datos locales corruptos y que
+cargan las páginas de privacidad, términos y «Acerca de». El build necesita alguna `NEXT_PUBLIC_YOUTUBE_API_KEY`
 para habilitar el análisis y alguna `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` para
 activar el reto; los valores dan igual:
 

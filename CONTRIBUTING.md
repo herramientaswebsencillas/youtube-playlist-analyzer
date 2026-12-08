@@ -20,6 +20,9 @@
   vulnerabilidades de dependencias (`npm audit`), build y pruebas E2E. Un
   ruleset en `main` exige PR y el check `verify` en verde: no se puede
   hacer push directo.
+- Los PR de Dependabot con actualizaciones de parche o menores se fusionan
+  solos si `verify` pasa; las mayores se revisan a mano. Al fusionar, la rama
+  se borra.
 - La plantilla de PR (`.github/pull_request_template.md`) recoge la lista de
   verificación de abajo.
 
@@ -55,17 +58,19 @@ genéricos como «mejoras» o «cambios».
 ## Autoría de las contribuciones
 
 Al contribuir aceptas que tu aporte se publique bajo la [licencia MIT](LICENSE)
-del proyecto. Firma cada commit con `git commit -s`: la línea
-`Signed-off-by` certifica, según el
+del proyecto. Si no mantienes el proyecto, firma cada commit con
+`git commit -s`: la línea `Signed-off-by` certifica, según el
 [Developer Certificate of Origin](https://developercertificate.org/), que
-tienes derecho a enviar ese código bajo esa licencia.
+tienes derecho a enviar ese código bajo esa licencia. Los commits de quien
+mantiene el proyecto no necesitan la firma, porque el código ya es suyo.
 
 ### Código generado con IA
 
 Puedes usar asistentes de IA. Si lo haces:
 
 - Revisa y entiende todo el código antes de enviarlo: respondes por él como
-  si lo hubieras escrito tú, y la firma `Signed-off-by` también lo cubre.
+  si lo hubieras escrito tú, y, en contribuciones externas, la firma
+  `Signed-off-by` también lo cubre.
 - Asegúrate de que no reproduce código de terceros con una licencia
   incompatible con MIT.
 - Menciónalo en la descripción del PR (qué herramienta y para qué parte).

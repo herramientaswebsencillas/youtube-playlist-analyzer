@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { useAnalysisStore } from '@/store/useAnalysisStore';
 import { MAX_IMPORT_BYTES } from '@/lib/export/import';
+import { FILE_BUTTON_CLASS } from './primitives';
 
 /**
  * Botón para importar un análisis exportado (JSON). Restaura el resultado al
@@ -45,7 +46,7 @@ export function ImportButton() {
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-brand hover:text-brand-ink"
+        className={FILE_BUTTON_CLASS}
       >
         <svg
           aria-hidden

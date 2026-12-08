@@ -11,5 +11,5 @@
 - [ ] Si agregué un dominio externo, lo añadí a la CSP de `src/app/layout.tsx` y a `docs/amenazas.md`.
 - [ ] Si cambié una decisión de `docs/adr/`, escribí un ADR nuevo que la reemplace.
 - [ ] No incluye claves reales ni datos personales.
-- [ ] Mis commits llevan `Signed-off-by` (`git commit -s`).
+- [ ] Si no mantengo el proyecto, mis commits llevan `Signed-off-by` (`git commit -s`).
 - [ ] Si usé asistentes de IA, revisé el código, lo menciono arriba y no reproduce código con licencia incompatible.

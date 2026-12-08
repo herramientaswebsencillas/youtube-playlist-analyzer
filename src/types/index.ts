@@ -82,7 +82,6 @@ export interface HistoryEntry {
   analyzedAt: string;
   totalItems: number;
   totalDuplicateItems: number;
-  totalDuplicateGroups: number;
   totalUnavailable: number;
 }
 

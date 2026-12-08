@@ -35,12 +35,12 @@ en Google Cloud. Que sean visibles no es, por sí mismo, una vulnerabilidad.
 ## Excepciones conocidas en dependencias
 
 El CI audita solo las dependencias de producción (`npm audit --omit=dev`),
-que son las que llegan al sitio publicado. Estas alertas de dependencias de
-desarrollo están aceptadas de forma explícita:
+que son las que llegan al sitio publicado. Las alertas de dependencias de
+desarrollo llegan por Dependabot y se corrigen igual que las demás.
 
-| Alerta | Cadena | Motivo | Revisar |
-| --- | --- | --- | --- |
-| [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) (`braces` ≤ 3.0.3, DoS por patrones anidados) | `eslint-config-next` → `@next/eslint-plugin-next` → `fast-glob` → `micromatch` → `braces` | No existe versión corregida de `braces` (3.0.3 es la última). Solo se ejecuta al hacer lint con patrones propios del repositorio, nunca con entrada externa, y no forma parte del build publicado. | Cuando se publique una versión corregida de `braces` o `eslint-config-next` deje de depender de ella; entonces, actualizar o fijarla con `overrides`. |
+Ahora mismo no hay ninguna excepción aceptada. Si una alerta de desarrollo
+no tiene versión corregida y no afecta al sitio publicado, se registra aquí
+con su cadena de dependencias, el motivo para aceptarla y cuándo revisarla.
 
 ## Respuesta ante incidentes
 

@@ -21,6 +21,11 @@ updates:
       # eslint-config-next sea compatible con ESLint 10.
       - dependency-name: 'eslint'
         update-types: ['version-update:semver-major']
+      # TypeScript 7 rompe el lint: typescript-eslint (que trae
+      # eslint-config-next) solo admite TypeScript < 6.1. Quitar cuando
+      # typescript-eslint sea compatible con TypeScript 7.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
 
   # Las acciones se fijan por SHA; Dependabot actualiza el SHA y el
   # comentario con la versión.

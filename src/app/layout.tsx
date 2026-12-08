@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const sans = Inter({
@@ -44,9 +45,11 @@ const CONTENT_SECURITY_POLICY = [
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
 export const metadata: Metadata = {
-  title: 'YouTube Playlist Analyzer',
-  description:
-    'Analiza playlists públicas de YouTube y YouTube Music: detecta canciones duplicadas y videos no disponibles.',
+  // Base de las URL relativas de los metadatos. Canónica, Open Graph y
+  // tarjeta de X van en cada página (`pageMetadata` en src/lib/site.ts).
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
   // GitHub Pages no permite la cabecera Referrer-Policy: se declara con
   // <meta> para no depender del valor por defecto de cada navegador. Enviar
   // el origen sigue siendo necesario para la restricción por referente de la

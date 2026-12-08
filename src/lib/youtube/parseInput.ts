@@ -19,18 +19,18 @@ const ALLOWED_HOSTS = new Set([
  */
 const PLAYLIST_ID_PATTERN = /^[A-Za-z0-9_-]{13,42}$/;
 
-export interface ParseSuccess {
+interface ParseSuccess {
   ok: true;
   playlistId: string;
 }
 
-export interface ParseFailure {
+interface ParseFailure {
   ok: false;
   /** Mensaje legible explicando por qué la entrada es inválida. */
   message: string;
 }
 
-export type ParseResult = ParseSuccess | ParseFailure;
+type ParseResult = ParseSuccess | ParseFailure;
 
 const INVALID_MESSAGE =
   'Entrada no válida. Pega la URL de una playlist de YouTube o YouTube Music, o su ID.';
@@ -40,7 +40,7 @@ export function isPlaylistId(value: string): boolean {
   return PLAYLIST_ID_PATTERN.test(value);
 }
 
-/** Normaliza el host eliminando un prefijo `www.` redundante para comparar. */
+/** Indica si el host (sin distinguir mayúsculas) es uno de YouTube admitido. */
 function hostIsAllowed(hostname: string): boolean {
   return ALLOWED_HOSTS.has(hostname.toLowerCase());
 }

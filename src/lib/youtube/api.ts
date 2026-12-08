@@ -258,10 +258,10 @@ export async function fetchAllPlaylistItems(
 
 /**
  * Verifica qué IDs de video existen realmente y devuelve sus datos
- * (estado, snippet con descripción/canal y temas). Los IDs ausentes en la
+ * (estado y snippet con descripción/canal). Los IDs ausentes en la
  * respuesta corresponden a videos eliminados o inaccesibles. Se consulta en
- * lotes de hasta 50, varios a la vez. Incluir más `part` no incrementa el
- * costo de cuota.
+ * lotes de hasta 50, varios a la vez. Solo se piden las `part` que usa el
+ * análisis: no cambian el costo de cuota, pero sí el tamaño de la respuesta.
  */
 export async function fetchVideoStatuses(
   videoIds: string[],
@@ -287,7 +287,7 @@ export async function fetchVideoStatuses(
         const data = await apiGet<YtVideosResponse>(
           'videos',
           {
-            part: 'snippet,status,topicDetails',
+            part: 'snippet,status',
             id: batch.join(','),
             maxResults: String(MAX_PAGE_SIZE),
           },

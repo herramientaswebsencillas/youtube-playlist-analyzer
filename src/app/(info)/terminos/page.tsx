@@ -1,80 +1,32 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import {
+  ExternalLink,
+  LastUpdated,
+  PageHeader,
+  Section,
+} from '@/components/InfoPage';
+import { REPO_URL, SITE_NAME, pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Términos de uso · YouTube Playlist Analyzer',
+export const metadata = pageMetadata({
+  title: `Términos de uso · ${SITE_NAME}`,
   description:
     'Condiciones para usar YouTube Playlist Analyzer: servicio gratuito, sin garantías y sujeto a los términos de YouTube.',
-};
+  path: '/terminos/',
+});
 
 /** Última revisión del texto; actualízala cuando cambien las condiciones. */
 const LAST_UPDATED = '11 de octubre de 2026';
 
 const YOUTUBE_TERMS_URL = 'https://www.youtube.com/t/terms';
 const GOOGLE_PRIVACY_URL = 'https://policies.google.com/privacy';
-const REPO_URL =
-  'https://github.com/herramientaswebsencillas/youtube-playlist-analyzer';
 const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
-
-function ExternalLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-medium text-brand-ink underline-offset-2 hover:underline"
-    >
-      {children}
-    </a>
-  );
-}
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mb-8">
-      <h2 className="mb-3 font-display text-xl font-semibold">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-muted">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <nav className="mb-8 text-sm">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 font-medium text-brand-ink transition hover:text-brand"
-        >
-          <span aria-hidden>←</span> Volver al analizador
-        </Link>
-      </nav>
-
-      <header className="mb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand-ink">
-          Términos
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          Términos de uso
-        </h1>
-        <p className="mt-3 text-xs text-muted">
-          Última actualización: {LAST_UPDATED}
-        </p>
-      </header>
+    <>
+      <PageHeader eyebrow="Términos" title="Términos de uso">
+        <LastUpdated date={LAST_UPDATED} />
+      </PageHeader>
 
       <Section title="El servicio">
         <p>
@@ -154,20 +106,6 @@ export default function TermsPage() {
           <ExternalLink href={REPO_URL}>repositorio de GitHub</ExternalLink>.
         </p>
       </Section>
-
-      <footer className="mt-12 border-t border-line pt-6 text-xs text-muted">
-        <Link href="/" className="font-medium text-brand-ink hover:text-brand">
-          Analizar una playlist
-        </Link>
-        <span className="mx-2">·</span>
-        <Link href="/privacidad" className="hover:text-ink">
-          Privacidad
-        </Link>
-        <span className="mx-2">·</span>
-        <Link href="/acerca-de" className="hover:text-ink">
-          Acerca de
-        </Link>
-      </footer>
-    </div>
+    </>
   );
 }

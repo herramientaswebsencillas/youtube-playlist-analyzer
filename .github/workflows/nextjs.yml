@@ -48,8 +48,8 @@ jobs:
       - name: Unit tests
         run: npm test
       - name: Audit production dependencies
-        # Solo producción: lo que llega al sitio publicado. Las excepciones
-        # conocidas en dependencias de desarrollo están en SECURITY.md.
+        # Solo producción: lo que llega al sitio publicado. Las alertas de
+        # desarrollo se tratan como indica SECURITY.md.
         run: npm audit --omit=dev --audit-level=high
       - name: Build
         # Detecta cambios que compilan en tipos pero rompen el build (p. ej. una

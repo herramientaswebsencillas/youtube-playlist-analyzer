@@ -25,7 +25,7 @@ import {
   saveAnalysis,
 } from '@/lib/storage/history';
 
-export type Status = 'idle' | 'loading' | 'success' | 'error';
+type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export interface AppError {
   code: ApiErrorCode;

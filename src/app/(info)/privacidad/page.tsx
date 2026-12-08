@@ -1,11 +1,17 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import {
+  ExternalLink,
+  LastUpdated,
+  PageHeader,
+  Section,
+} from '@/components/InfoPage';
+import { REPO_URL, SITE_NAME, pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Privacidad · YouTube Playlist Analyzer',
+export const metadata = pageMetadata({
+  title: `Privacidad · ${SITE_NAME}`,
   description:
     'Qué datos usa YouTube Playlist Analyzer, dónde se guardan y qué servicios de terceros intervienen.',
-};
+  path: '/privacidad/',
+});
 
 /** Última revisión del texto; actualízala cuando cambie el comportamiento. */
 const LAST_UPDATED = '29 de septiembre de 2026';
@@ -14,68 +20,13 @@ const YOUTUBE_TERMS_URL = 'https://www.youtube.com/t/terms';
 const GOOGLE_PRIVACY_URL = 'https://policies.google.com/privacy';
 const GOOGLE_SECURITY_SETTINGS_URL =
   'https://security.google.com/settings/security/permissions';
-const REPO_URL =
-  'https://github.com/herramientaswebsencillas/youtube-playlist-analyzer';
-
-function ExternalLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-medium text-brand-ink underline-offset-2 hover:underline"
-    >
-      {children}
-    </a>
-  );
-}
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mb-8">
-      <h2 className="mb-3 font-display text-xl font-semibold">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-muted">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <nav className="mb-8 text-sm">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 font-medium text-brand-ink transition hover:text-brand"
-        >
-          <span aria-hidden>←</span> Volver al analizador
-        </Link>
-      </nav>
-
-      <header className="mb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand-ink">
-          Privacidad
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          Aviso de privacidad
-        </h1>
-        <p className="mt-3 text-xs text-muted">
-          Última actualización: {LAST_UPDATED}
-        </p>
-      </header>
+    <>
+      <PageHeader eyebrow="Privacidad" title="Aviso de privacidad">
+        <LastUpdated date={LAST_UPDATED} />
+      </PageHeader>
 
       <Section title="Uso de YouTube API Services">
         <p>
@@ -163,20 +114,6 @@ export default function PrivacyPage() {
           <ExternalLink href={REPO_URL}>repositorio de GitHub</ExternalLink>.
         </p>
       </Section>
-
-      <footer className="mt-12 border-t border-line pt-6 text-xs text-muted">
-        <Link href="/" className="font-medium text-brand-ink hover:text-brand">
-          Analizar una playlist
-        </Link>
-        <span className="mx-2">·</span>
-        <Link href="/acerca-de" className="hover:text-ink">
-          Acerca de
-        </Link>
-        <span className="mx-2">·</span>
-        <Link href="/terminos" className="hover:text-ink">
-          Términos de uso
-        </Link>
-      </footer>
-    </div>
+    </>
   );
 }
