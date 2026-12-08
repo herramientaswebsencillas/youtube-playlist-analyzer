@@ -1,14 +1,12 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PageHeader } from '@/components/InfoPage';
+import { REPO_URL, SITE_NAME, pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Acerca de · YouTube Playlist Analyzer',
+export const metadata = pageMetadata({
+  title: `Acerca de · ${SITE_NAME}`,
   description:
     'Qué hace YouTube Playlist Analyzer, para qué sirve y por qué es un proyecto open source que procesa todo en tu navegador.',
-};
-
-const REPO_URL =
-  'https://github.com/herramientaswebsencillas/youtube-playlist-analyzer';
+  path: '/acerca-de/',
+});
 
 /** Tarjeta de funcionalidad reutilizada en la cuadrícula de características. */
 function Feature({
@@ -28,31 +26,8 @@ function Feature({
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <nav className="mb-8 flex items-center justify-between text-sm">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 font-medium text-brand-ink transition hover:text-brand"
-        >
-          <span aria-hidden>←</span> Volver al analizador
-        </Link>
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-muted transition hover:text-ink"
-        >
-          Ver en GitHub
-        </a>
-      </nav>
-
-      <header className="mb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand-ink">
-          Acerca de
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          YouTube Playlist Analyzer
-        </h1>
+    <>
+      <PageHeader eyebrow="Acerca de" title={SITE_NAME}>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
           Una herramienta web gratuita que revisa playlists públicas de{' '}
           <strong className="text-ink">YouTube</strong> y{' '}
@@ -61,7 +36,7 @@ export default function AboutPage() {
           análisis ocurre dentro de tu navegador: no hay servidores intermedios,
           cuentas ni bases de datos.
         </p>
-      </header>
+      </PageHeader>
 
       <section className="mb-10">
         <h2 className="mb-4 font-display text-xl font-semibold">
@@ -158,22 +133,6 @@ export default function AboutPage() {
           Ver el repositorio
         </a>
       </section>
-
-      <footer className="mt-12 border-t border-line pt-6 text-xs text-muted">
-        <Link href="/" className="font-medium text-brand-ink hover:text-brand">
-          Analizar una playlist
-        </Link>
-        <span className="mx-2">·</span>
-        <Link href="/privacidad" className="hover:text-ink">
-          Privacidad
-        </Link>
-        <span className="mx-2">·</span>
-        <Link href="/terminos" className="hover:text-ink">
-          Términos de uso
-        </Link>
-        <span className="mx-2">·</span>
-        Procesamiento 100% en el navegador.
-      </footer>
-    </div>
+    </>
   );
 }

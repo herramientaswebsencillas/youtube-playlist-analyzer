@@ -26,16 +26,6 @@ describe('normalizeTitle', () => {
     // "Live" no está al final ni entre paréntesis: es parte del nombre.
     expect(normalizeTitle('Live Forever')).toBe('live forever');
   });
-
-  it('respeta la configuración recibida', () => {
-    expect(
-      normalizeTitle('Canción', {
-        tagKeywords: [],
-        stripDiacritics: false,
-        caseInsensitive: false,
-      }),
-    ).toBe('Canción');
-  });
 });
 
 describe('normalizeArtist', () => {

@@ -1,14 +1,15 @@
 'use client';
 
 import { useAnalysisStore } from '@/store/useAnalysisStore';
-import { exportAnalysis } from '@/lib/export';
+import { exportAnalysis } from '@/lib/export/json';
+import { FILE_BUTTON_CLASS } from './primitives';
 
 /**
  * Exporta el análisis como JSON. Es el formato de respaldo y el mismo que
  * acepta el botón de importar, de modo que exportar e importar quedan
  * homologados.
  */
-export function ExportButtons() {
+export function ExportButton() {
   const result = useAnalysisStore((s) => s.result);
   if (!result) return null;
 
@@ -17,7 +18,7 @@ export function ExportButtons() {
       <button
         type="button"
         onClick={() => exportAnalysis(result)}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-brand hover:text-brand-ink"
+        className={FILE_BUTTON_CLASS}
       >
         <svg
           aria-hidden

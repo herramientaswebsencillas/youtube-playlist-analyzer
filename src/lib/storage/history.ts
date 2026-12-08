@@ -56,7 +56,6 @@ function isHistoryEntry(value: unknown): value is HistoryEntry {
     typeof e.analyzedAt === 'string' &&
     typeof e.totalItems === 'number' &&
     typeof e.totalDuplicateItems === 'number' &&
-    typeof e.totalDuplicateGroups === 'number' &&
     typeof e.totalUnavailable === 'number'
   );
 }
@@ -72,14 +71,13 @@ function writeJson(key: string, value: unknown): boolean {
 }
 
 /** Construye el registro de historial a partir de un análisis. */
-export function toHistoryEntry(result: AnalysisResult): HistoryEntry {
+function toHistoryEntry(result: AnalysisResult): HistoryEntry {
   return {
     playlistId: result.info.playlistId,
     title: result.info.title,
     analyzedAt: result.analyzedAt,
     totalItems: result.videos.length,
     totalDuplicateItems: countDuplicateItems(result.duplicates),
-    totalDuplicateGroups: result.duplicates.length,
     totalUnavailable: result.unavailable.length,
   };
 }
@@ -122,7 +120,14 @@ export function loadAnalysis(playlistId: string): AnalysisResult | null {
  * de LocalStorage llena), para que la UI pueda avisar al usuario.
  */
 export function saveAnalysis(result: AnalysisResult): boolean {
-  const saved = writeJson(analysisKey(result.info.playlistId), result);
+  // Duplicados y no disponibles no se guardan: `loadAnalysis` los recalcula
+  // a partir de los videos, y así el historial ocupa menos de la cuota.
+  const { info, videos, analyzedAt } = result;
+  const saved = writeJson(analysisKey(info.playlistId), {
+    info,
+    videos,
+    analyzedAt,
+  });
   // Sin detalle guardado, una entrada de historial solo forzaría un re-análisis.
   if (!saved) return false;
 

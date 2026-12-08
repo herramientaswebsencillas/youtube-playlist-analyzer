@@ -56,7 +56,7 @@ declare global {
 }
 
 /** `true` cuando hay una site key configurada y, por tanto, el reto está activo. */
-export function isCaptchaConfigured(): boolean {
+function isCaptchaConfigured(): boolean {
   return Boolean(SITE_KEY);
 }
 

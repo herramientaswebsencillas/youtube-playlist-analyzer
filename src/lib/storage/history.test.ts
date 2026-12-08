@@ -35,6 +35,34 @@ describe('historial en LocalStorage', () => {
     ]);
   });
 
+  it('guarda solo los videos y recalcula duplicados y no disponibles', () => {
+    const result = makeResult([
+      makeVideo({ videoId: 'a', title: 'Song', position: 0 }),
+      makeVideo({ videoId: 'b', title: 'Song (Official Video)', position: 1 }),
+      makeVideo({
+        videoId: 'c',
+        title: 'Deleted video',
+        position: 2,
+        availability: 'deleted',
+        reason: 'Video eliminado',
+      }),
+    ]);
+    expect(result.duplicates).toHaveLength(1);
+    expect(result.unavailable).toHaveLength(1);
+
+    saveAnalysis(result);
+
+    const stored = JSON.parse(
+      storage.getItem(`ytpa:analysis:v1:${result.info.playlistId}`) ?? '{}',
+    );
+    expect(Object.keys(stored).sort()).toEqual([
+      'analyzedAt',
+      'info',
+      'videos',
+    ]);
+    expect(loadAnalysis(result.info.playlistId)).toEqual(result);
+  });
+
   it('actualiza la entrada existente en lugar de duplicarla', () => {
     const result = makeResult([makeVideo({ videoId: 'a', title: 'Song' })]);
     saveAnalysis(result);

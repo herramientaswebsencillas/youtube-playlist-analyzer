@@ -8,7 +8,7 @@ import { ImportButton } from './ImportButton';
 import { LoadingIndicator } from './LoadingIndicator';
 import { ErrorMessage } from './ErrorMessage';
 import { AnalysisSummary } from './AnalysisSummary';
-import { ExportButtons } from './ExportButtons';
+import { ExportButton } from './ExportButton';
 import { DuplicatesSection } from './DuplicatesSection';
 import { UnavailableSection } from './UnavailableSection';
 import { HistoryPanel } from './HistoryPanel';
@@ -88,7 +88,7 @@ export function AnalyzerApp() {
           {result && status !== 'loading' && (
             <div className="space-y-6">
               <AnalysisSummary />
-              <ExportButtons />
+              <ExportButton />
               <DuplicatesSection />
               <UnavailableSection />
             </div>

@@ -2,7 +2,8 @@
 
 // Exportación estática compatible con GitHub Pages.
 // El sitio se publica en un subdirectorio (https://usuario.github.io/repo), por eso
-// basePath/assetPrefix llevan el nombre del repositorio. Ajústalos si cambia.
+// basePath/assetPrefix llevan el nombre del repositorio. Ajústalos si cambia,
+// junto con SITE_URL en src/lib/site.ts.
 const nextConfig = {
   output: 'export',
   basePath: '/youtube-playlist-analyzer',
